@@ -3,7 +3,7 @@
 The hpnn library is an (academic) essay on trying to develop a simple, yet optimized, library for the "on-the-fly" training of artificial neural networks (ANNs).
 The goal is to provide any given program an access to the creation, training, and use of ANN through a very simplistic API, creating ANNs as the program perform its regular calculations.
 
-More information is given in the project [README](../README.md).
+More information is given in the project [README](../blob/master/README.md).
 
 ## WIKI content
 
