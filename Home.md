@@ -9,7 +9,7 @@ More information is given in the project [README](README.md).
 
 ### API
 
-The API of libhpnn, with each interface functions and structures is detailed in the API page.\
+The API of libhpnn, with each interface functions and structures is detailed in the [[API page|API.md]].\
 For concision, functions and structures that are internal to the library are not described.\
 Please also see the code itself, which might provide some useful comments.
 
