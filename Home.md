@@ -1,5 +1,3 @@
-# libhpnn WIKI
-
 ## Introduction
 
 The hpnn library is an (academic) essay on trying to develop a simple, yet optimized, library for the "on-the-fly" training of artificial neural networks (ANNs).
