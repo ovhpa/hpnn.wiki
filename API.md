@@ -1,10 +1,8 @@
-## API
-
 This page contains the API of libhpnn as of version 0.2 (2020).
 
 ### Structures:
 
-#### nn\_cap
+####nn\_cap
 
 type: enum
 
@@ -43,15 +41,15 @@ type: structure
 
 description: gives the parameters of the current runtime of the library.
 
-|struct member   | meaning                |
-|:---------------|:-----------------------|
-|`capability`    | see nn\_cap            |
-|`nn_verbose`    | verbosity scale        |
-|`nn_dry`        | dry run toggle         |
-|`nn_num_threads`| number of OMP threads  |
-|`nn_num_blas`   | number of BLAS threads |
-|`nn_num_tasks`  | number of MPI tasks    |
-|`cudas`         | CUDA/CUBLAS structure  |
+|struct member   | meaning                        |
+|:---------------|:-------------------------------|
+|`capability`    | see [nn\_cap](####nn\_cap)     |
+|`nn_verbose`    | verbosity scale                |
+|`nn_dry`        | dry run toggle                 |
+|`nn_num_threads`| number of OMP threads          |
+|`nn_num_blas`   | number of BLAS threads         |
+|`nn_num_tasks`  | number of MPI tasks            |
+|`cudas`         | CUDA structure see cudastreams |
 
 The verbosity scale from 0 to 3+ as followed
  * 0 - only error messages are displayed;
