@@ -2,7 +2,7 @@ This page contains the API of libhpnn as of version 0.2 (2020).
 
 ### Structures:
 
-####nn\_cap
+#### nn\_cap
 
 type: enum
 
@@ -43,7 +43,7 @@ description: gives the parameters of the current runtime of the library.
 
 |struct member   | meaning                        |
 |:---------------|:-------------------------------|
-|`capability`    | see [nn\_cap](####nn\_cap)     |
+|`capability`    | see [nn\_cap](#nn\_cap)        |
 |`nn_verbose`    | verbosity scale                |
 |`nn_dry`        | dry run toggle                 |
 |`nn_num_threads`| number of OMP threads          |
