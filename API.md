@@ -117,12 +117,12 @@ type: enum
 
 description: type of neural network
 
-|enum value    | neural network type                  |
-|:-------------|:-------------------------------------|
-|`NN_TYPE_ANN` | feed-forward, sigmoid activation     |
-|`NN_TYPE_LNN` | feed-forward, linear activation      |
-|`NN_TYPE_PNN` | feed-forward, exponential activation |
-|`NN_TYPE_UKN` | unknown neural network type          |
+|enum value    | neural network type              |
+|:-------------|:---------------------------------|
+|`NN_TYPE_ANN` | feed-forward, sigmoid activation |
+|`NN_TYPE_LNN` | feed-forward, linear activation  |
+|`NN_TYPE_SNN` | NN_TYPE_ANN + softmax            |
+|`NN_TYPE_UKN` | unknown neural network type      |
 
 At present, only a few feed forward topologies are available.
 
