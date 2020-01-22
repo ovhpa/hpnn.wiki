@@ -13,6 +13,14 @@ The API of libhpnn, with each interface functions and structures is detailed in 
 For concision, functions and structures that are internal to the library are not described.\
 Please also see the code itself, which might provide some useful comments.
 
+### ANN
+
+Description of the ANNs used in libhpnn. Each ANN is detail in the [ANN page](ANN) with respect to:
+1. its topology: feed-forward, self-organizing, fully-connected, etc;
+2. its parameters: layers types and numbers, activation functions, etc;
+3. its usage: classification, probability, etc.
+
+
 ### HOWTO
 
 The actual way to link and use libhpnn in another program is described in the HOWTO.\
