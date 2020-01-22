@@ -1,5 +1,173 @@
 This page contains the API of libhpnn as of version 0.2 (2020).
 
+## Functions and methods
+
+In libhpnn, all functions are available using the `_NN(verb,object)` macro.\
+It is just a short-cut for the function full name, `nn_verb_object` that is provided as a convenience.
+
+### I. initialization
+
+#### 1. verbosity
+
+The verbosity is defined in libhpnn as `nn_verbose`, a member of the [nn\_runtime](#nn\_runtime) structure.\
+It is globally set in the `lib_runtime` global variable, and takes the following values:
+
+| `nn_verbose` | messages |
+|:---------:|:---------|
+| `0` | only ERROR report |
+| `1` | ERROR & WARNING reports |
+| `2` | regular output + all the above |
+| `3` | debug + all the above |
+
+It is modified by the following functions:
+
+```
+void _NN(inc,verbose)();
+```
+This function increases the verbosity by one unit.
+```
+void _NN(dec,verbose)();
+```
+This function decreases the verbosity by one unit.
+```
+void _NN(set,verbose)(SHORT verbosity);
+```
+This function sets the verbosity to a specific value given as argument.\
+Note that only the '[0,3]' range actually makes sense.
+```
+void _NN(get,verbose)(SHORT *verbosity);
+```
+This function sets the argument variable to the current verbosity level.\
+Use 
+```
+SHORT res;
+_NN(get,verbose)(&res);
+```
+to set the `res` variable to the verbosity level.
+```
+int _NN(return,verbose)();
+```
+This function returns the current verbosity level.\
+Use 
+```
+SHORT res;
+res=_NN(return,verbose)();
+```
+to set the `res` variable to the verbosity level.
+
+#### 2. dry run
+
+In libhpnn, a dry run can be requested by setting the `nn_dry` switch, which is a member of the [nn\_runtime](#nn\_runtime) structure.\
+It is globally set in the `lib_runtime` global variable, and takes the following values:
+
+| `nn_dry` | meaning |
+|:---------:|:---------|
+| `FALSE` | calculations are performed |
+| `TRUE` | calculation are ignored |
+
+In a nn\_dry = TRUE mode, all I/O operations are executed, but the call to ANN calculations (training and running) are ignored.
+
+```
+void _NN(toggle,dry)();
+```
+This function will toggle the nn\_dry switch.
+
+#### 3. capabilities
+
+The capabilities are defined in libhpnn as `capability`, a member of the [nn\_runtime](#nn\_runtime) structure.\
+It is globally set in the `lib_runtime` global variable, and takes the value defined in the [nn\_cap](#nn\_cap) enum.
+
+The total capabilities of the runtime is obtained by the sum of each capability, which are binary defined.
+```
+nn_cap _NN(get,capabilities)();
+```
+This function returns the runtime capability. TODO: use the regular get/set/return verb structure.
+```
+void _NN(unset,capability)(nn_cap capability);
+```
+This function removes a certain capability from the runtime.\
+This is useful in case of a bad initialization of a library component.
+However only few of such failure are supported.
+
+#### 4. component initialization
+
+Each component (OMP, MPI, CUDA, BLAS) can be initialized independently.\
+However, it is **not** recommended to initialize a component that have already been initialized in the program.\
+For example, if the program have already initialized MPI, a call to _NN(init,MPI) will most likely crash the program.\
+When all initialization is done using libhpnn library, it is better to use the _NN(init,all) function.\
+In case of individual initialization, the order should be:
+
+1. MPI
+2. OMP
+3. CUDA
+4. BLAS
+
+```
+BOOL _NN(init,MPI)();
+```
+This function will initialize the MPI environment.\
+It is advise to only call it once at the very beginning of the program.
+```
+BOOL _NN(init,OMP)();
+```
+This function will initialize the OpenMP (OMP) environment.\
+It can be called any-time before actual calculation is performed.\
+Note that generally MPI and OMP environment do actually mix: the logic is that MPI is used to spawn tasks across nodes (ie. computers), while OMP is used to divide such tasks among cores or CPUs (in the same node computer).
+```
+BOOL _NN(init,CUDA)();
+```
+This function will initialize the CUDA environment.\
+[CUDA](https://developer.nvidia.com/cuda-zone)&reg; is a library that allow general-purpose computing on graphics processing units (GPGPU) on Nvidia's graphic cards.\
+CUDA needs to be initialized prior to calculation.\
+TODO: libhpnn can take advantage of any CUDA-able GPU but not enough control is given to select a specific GPU.\
+TODO: at present MPI + CUDA support is experimental and buggy.\
+TODO: at present OMP + CUDA is unsupported.\
+When available, the cuBLAS optimized library will be used together with CUDA.
+```
+BOOL _NN(init,BLAS)();
+```
+This function initialize the BLAS environment.\
+BLAS (basic linear algebra software) is a library of optimized vector, vector/vector, and matrix/vector functions.\
+At present the use of optimized parallel BLAS library, [MKL](https://software.intel.com/en-us/mkl) or [openBLAS](https://www.openblas.net/), make it necessary to initialize the OMP environement prior to the BLAS one.\
+It is also possible to use the [ATLAS](http://math-atlas.sourceforge.net/), which have a different set of parallel optimization.\
+In libhpnn, the MKL and openBLAS version have comparable performance, while the ATLAS one is a little behind.\
+Arguably, this may be due to a sub-optimal compilation of our ATLAS library.
+```
+int _NN(init,all)(UINT init_verbose);
+```
+This function will call all the above initialization function, in order, depending on the capability of libhpnn.
+
+#### 5. component de-initialization
+
+All component can be uninitialized using the libhpnn API.\
+However, similarly to initialization, it is **not** recommended to uninitialize components that are already taken care in a program.\
+Usually, de-initialize a component twice is a sure way to crash a program.\
+Also please note that order is important: each component should be uninitialized in the reverse order that it was initialize.
+```
+BOOL _NN(deinit,MPI)();
+```
+This function will call `MPI_Finalize` which will terminate the MPI environement.\
+Note that according to the MPI standard, calling `MPI_Finalize` should be the last thing you do before exiting a program, and anything else after that would be an undefined behavior.
+```
+BOOL _NN(deinit,OMP)();
+```
+This function will terminate the OpenMP environment.\
+Contrary to above MPI, OpenMP can safely be turned of for the libhpnn library, and still be use by the main program.
+```
+BOOL _NN(deinit,CUDA)();
+```
+This function will terminate the CUDA environment.\
+Depending on whether the main program have its own CUDA definitions, there is a chance CUDA can still be used by the main program after that call. However, since the `cudaDeviceReset` function is called, the main program would have to reconfigure its own CUDA environment after _NN(deinit,CUDA) have been called.
+```
+BOOL _NN(deinit,BLAS)();
+```
+This function will terminate the BLAS environment for libhpnn.\
+It should be perfectly safe to continue using BLAS function in the main program after that. Please note that if the OMP environment is uninitialized, this can have some consequences on the BLAS library.
+```
+int  _NN(deinit,all)();
+```
+This function will terminate all components, in order, depending on the capabilities of libhpnn.\
+It have to be called last before exiting the program, due to the above discussion on MPI.
 
 ## Enums and Structures:
 
@@ -53,15 +221,6 @@ description: gives the parameters of the current runtime of the library.
 |`nn_num_blas`   | number of BLAS threads          |
 |`nn_num_tasks`  | number of MPI tasks             |
 |`cudas`         | see [cudastreams](#cudastreams) |
-
-The verbosity scale from 0 to 3+ as followed
- * 0 - only error messages are displayed;
- * 1 - same as above  + warning messages;
- * 2 - same as above  + regular messages;
- * 3 - same as above  + debugs;
- * more that 3 - same as above.
-
-If nn\_dry take a FALSE value, no calculation is performed (but all I/O operations are).
 
 The number of BLAS threads are only meaningful (for now) when using a parallel, OpenMP, version of BLAS.
 
