@@ -68,7 +68,7 @@ Training methods allowed for NN\_TYPE\_SNN are:
 The NN\_TYPE\_ANN is optimized for:
 - [x] Serial processing, using BLAS (lvl. 2);
 - [x] openMP (multicore) processing, using parallel BLAS (openblas, intel mkl);
-- [x] CUDA (multi-GPU) processing, using CUBLAS (work in progress);
+- [x] CUDA (multi-GPU) processing, using CUBLAS;
 - [x] MPI multi-nodes (and multi CPUs), using OPENMPI (v. 4)
 - [x] MPI/OpenMP combination (for multi-nodes/multi-CPUs/multi-cores configurations).
 - [ ] MPI/CUDA for GPGPU capable multi-nodes (work in progress).
