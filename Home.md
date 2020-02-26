@@ -29,7 +29,7 @@ Unlike Tutorials, however, comprehensive walk-through of working example is not 
 
 ### MATHS
 
-This contains a more formal presentation about what libhpnn actually computes.\
+The [MATHS page](MATHS) contains a more formal presentation about what libhpnn actually computes.\
 A definition is given for each object that is present in a neural network, as well as the operation that are being performed in its i) initialization, ii) training, and iii) use.\
 Relevant references are also given here.
 
