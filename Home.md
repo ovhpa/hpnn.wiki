@@ -23,7 +23,7 @@ Description of the ANNs used in libhpnn. Each ANN is detail in the [ANN page](AN
 
 ### HOWTO
 
-The actual way to link and use libhpnn in another program is described in the HOWTO.\
+The actual way to link and use libhpnn in another program is described in the [HOWTO page](HOWTO).\
 Some short examples are also given to understand the interfacing.\
 Unlike Tutorials, however, comprehensive walk-through of working example is not provided. 
 
