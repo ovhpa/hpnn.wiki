@@ -5,6 +5,40 @@ This page contains the API of libhpnn as of version 0.2 (2020).
 In libhpnn, all functions are available using the `_NN(verb,object)` macro.\
 It is just a short-cut for the function full name, `nn_verb_object` that is provided as a convenience.
 
+Some of the commonly employed `verb` include `set`, `get`, and `return`.\
+The first two are used on a void type function taking a variable to set or get, respectively:
+```
+void _NN(set,object)(TYPE var);
+void _NN(get,object)(TYPE *var);
+```
+are used to set and get an object into a variable `var` of type `TYPE`.\
+Note the pointer use in the `get` function.\
+They can be used straightforwardly in a used code as:
+```
+/*beginning of a function*/
+TYPE var;
+_NN(get,object)(&var);/*get the object into var*/
+/*some code*/
+_NN(set,object)(var);/*set  the object with var*/
+/* ... */
+```
+Note that for the `get` method, the variable `var` is passed by pointer (`&var`).\
+The `get` and `set` method sometimes return a variable of boolean type (`BOOL`).\
+This is intended as an indication that the method is supported in the current environment.\
+The `return` method is just another way for getting value without passing variable:
+```
+TYPE _NN(return,object)();
+``` 
+will return the object in such way that it have to be directly assign to a variable:
+```
+/*in the previous example*/
+var = _NN(return,object)();
+```
+like the `var` variable from the previous example.\
+The other, often used, verbs are `init` and `deinit` for the initiaization and cleanup of an object.\
+Such initialization is usually performed without any parameter, unless its object is `all`.
+
+
 ### I. initialization
 
 #### 1. verbosity
