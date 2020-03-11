@@ -37,8 +37,6 @@ Usually this 'classic' type of ANN performs well at classification tasks.
 Training methods allowed for NN\_TYPE\_ANN are:
 - [x] simple back-propagation;
 - [x] back-propagation with momentum;
-- [ ] conjugate gradient method;
-- [ ] simplex.
 
 The NN\_TYPE\_ANN is optimized for:
 - [x] Serial processing, using BLAS (lvl. 2);
@@ -62,8 +60,6 @@ This ANN performs identically to the previous NN\_TYPE\_ANN but the output value
 Training methods allowed for NN\_TYPE\_SNN are:
 - [x] simple back-propagation;
 - [x] back-propagation with momentum;
-- [ ] conjugate gradient method;
-- [ ] simplex.
 
 The NN\_TYPE\_ANN is optimized for:
 - [x] Serial processing, using BLAS (lvl. 2);
