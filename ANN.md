@@ -28,7 +28,7 @@ Additionnaly, there must be at least:
 * n `> 1` input values;
 * n `> 1` hidden layer;
 * `> 1` neuron / layer;
-* `1` neuron in output.
+* `> 1` neuron in output.
 
 Of course larger number will provide better optimizations.\
 The input (and output during training) values must be consistent in the sample and test files.\
