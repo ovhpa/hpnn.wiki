@@ -53,43 +53,33 @@ It is globally set in the `lib_runtime` global variable, and takes the following
 | `2` | regular output + all the above |
 | `3` | debug + all the above |
 
-It is modified by the following functions:
-
+The two following function respectively increase or decrease the verbosity by 1 unit:\
 ```
 void _NN(inc,verbose)();
-```
-This function increases the verbosity by one unit.
-```
 void _NN(dec,verbose)();
 ```
-This function decreases the verbosity by one unit.
+Additionally, the following two functions respectively sets and get the current verbosity:\
 ```
 void _NN(set,verbose)(SHORT verbosity);
-```
-This function sets the verbosity to a specific value given as argument.\
-Note that only the '[0,3]' range actually makes sense.
-```
 void _NN(get,verbose)(SHORT *verbosity);
 ```
-This function sets the argument variable to the current verbosity level.\
-Use 
-```
-SHORT res;
-_NN(get,verbose)(&res);
-```
-to set the `res` variable to the verbosity level.
-```
-int _NN(return,verbose)();
-```
-This function returns the current verbosity level.\
-Use 
-```
-SHORT res;
-res=_NN(return,verbose)();
-```
-to set the `res` variable to the verbosity level.
+Note that only the '[0,3]' range actually makes sense.
 
-#### 2. dry run
+This is an example of practical use in code:\
+```
+SHORT res;
+_NN(get,verbose)(&res);/*res <- verbosity */
+/* ... */
+res = 1;
+_NN(set,verbose)(res);/*set verbosity to 1*/
+```
+The verbosity can also be access through the return function:
+```
+res = _NN(return,verbose)();/*res <- verbosity*/
+```
+Which is equivalent to the `_NN(get,verbose)` function.
+
+#### 2. dry run - not available as v.0.2
 
 In libhpnn, a dry run can be requested by setting the `nn_dry` switch, which is a member of the [nn\_runtime](#nn\_runtime) structure.\
 It is globally set in the `lib_runtime` global variable, and takes the following values:
